@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Mini Fal & Burç</title>
+<style>
+body {
+  background: linear-gradient(135deg, #2b1055, #000);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 40px;
+}
+button, select {
+  padding: 10px;
+  font-size: 16px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: none;
+}
+#fal {
+  margin-top: 20px;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+<h1>🔮 Günlük Falın</h1>
+
+<button onclick="falAc()">Fal Aç</button>
+<div id="fal"></div>
+
+<h2>♈ Burcunu Seç</h2>
+<select onchange="burcYorum(this.value)">
+  <option value="">Burç seç</option>
+  <option value="Koç">Koç</option>
+  <option value="Boğa">Boğa</option>
+  <option value="İkizler">İkizler</option>
+  <option value="Yengeç">Yengeç</option>
+  <option value="Aslan">Aslan</option>
+  <option value="Başak">Başak</option>
+  <option value="Terazi">Terazi</option>
+  <option value="Akrep">Akrep</option>
+  <option value="Yay">Yay</option>
+  <option value="Oğlak">Oğlak</option>
+  <option value="Kova">Kova</option>
+  <option value="Balık">Balık</option>
+</select>
+
+<div id="burc"></div>
+
+<script>
+const fallar = [
+ "Bugün beklenmedik bir mesaj alabilirsin 💌",
+ "Küçük bir yol görünmüş ✨",
+ "Nazar var, dikkat 🧿",
+ "Bir dileğin gerçekleşmeye yakın 🌙",
+ "Geçmişten biri seni düşünüyor"
+];
+
+function falAc() {
+  const sec = fallar[Math.floor(Math.random() * fallar.length)];
+  document.getElementById("fal").innerText = sec;
+}
+
+function burcYorum(burc) {
+  if(!burc) return;
+  document.getElementById("burc").innerText =
+    burc + ": Bugün enerjin yüksek, şans seninle 🍀";
+}
+</script>
+</body>
+</html>
